@@ -1,0 +1,484 @@
+{
+  "_meta": {
+    "purpose": "Settled channel/playlist source list for KidTube per-day themed content (Model B: channel-or-playlist allow-list). Feeds YouTube Data API v3 (channels.list forHandle, playlistItems.list). Supersedes v1.",
+    "version": 2,
+    "settled": "2026-09-07",
+    "content_model": "channel-or-playlist allow-list. Kid sees uploads/playlist items only, minus Shorts, minus live/premieres, capped to N most-recent per source.",
+    "global_guardrails": {
+      "exclude_shorts": true,
+      "exclude_live_and_premieres": true,
+      "duration_window_minutes": {
+        "min": 10,
+        "max": 60,
+        "note": "Exclude items under 10 min or over 60 min via videos.list contentDetails.duration. See short-episode note in PRD 6.1."
+      },
+      "fetch_cap_per_source": 25,
+      "daily_selection_count": 18,
+      "daily_selection_rule": "18 videos per DAY total. Days with explicit source quotas take the longest eligible videos within each source quota; other days use balanced round-robin by recency. The choice is stable through the day; show fewer if a source cannot fill its quota.",
+      "per_video_block": "parent can hide a specific videoId from parent settings"
+    },
+    "disposition_vocab": {
+      "enable_channel": "whole channel is kid-dedicated and on-theme; use uploads feed",
+      "scope_playlist": "channel is broad; restrict to a specific playlist",
+      "drop_recommended": "channel skews adult/off-theme; disabled pending operator override",
+      "onboarding_vet": "name-only or ambiguous; parent confirms the resolved channel once at setup"
+    },
+    "verified_meaning": "true = channelId confirmed against a live channel. false = resolve via channels.list?forHandle= or vet at onboarding before enabling.",
+    "notes": [
+      "Thursday is a language-learning day: beginner German, Alphablocks, Arabic reading, and age-appropriate Islamic learning.",
+      "For a smart child, playlist-scoping and the drop recommendations are the load-bearing tightening; comedy and numbers/letters days are clean whole-channel.",
+      "16/12/2026 (0.36): Pink Panther added Sunday; Kids Learning Tube, Alphablocks and the Nat Geo Kids archaeology source removed; Wild Kratts moved to the official Wild Kratts channel's Season 1 full-episode playlist; Grizzy moved to the official studio channel (the old @GrizzyandtheLemmings handle resolved to an impostor channel); every remaining source checked against a live channel ID."
+    ]
+  },
+  "together_time": {
+    "note": "Together time (0.36): parent-only, unlocked with the PIN; does not count against the allowance and is not stopped by the 20:00 cutoff (rulings of 15/12/2026). Ends when the parent closes it, the video ends, or the screen goes off.",
+    "channels": [
+      {
+        "name": "Art for Kids Hub (together time)",
+        "channelId": "UC5XMF3Inoi8R9nSI8ChOsdQ",
+        "handle": "@artforkidshub",
+        "verified": true,
+        "verified_date": "2026-12-16",
+        "scope": "channel",
+        "disposition": "enable_channel",
+        "enabled": true,
+        "maxVideos": 18,
+        "parent_approved": true,
+        "approval_date": "2026-12-15",
+        "note": "Official Art for Kids Hub channel: drawing lessons to follow along with a parent."
+      }
+    ]
+  },
+  "days": {
+    "monday": {
+      "theme": "comedy_slapstick",
+      "selection_strategy": "source_quotas_longest",
+      "channels": [
+        {
+          "name": "Grizzy and the Lemmings",
+          "channelId": "UCn9l4gU5mkmmlC2eiVu0LHw",
+          "handle": "@grizzyleslemmings",
+          "verified": true,
+          "scope": "playlist",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "dailyQuota": 8,
+          "verified_date": "2026-12-16",
+          "playlistId": "PLfcmsKi1TD5z-BLQ2GVA4txE6uAaCvDWb",
+          "note": "Official Studio Hari channel (wordless show, French titles), 20-minute compilations playlist; most of the channel is not embeddable. Replaced 16/12/2026: the old @GrizzyandtheLemmings handle resolved to an unofficial 15-subscriber channel."
+        },
+        {
+          "name": "Tom and Jerry (WB Kids)",
+          "channelId": "UC9trsD1jCTXXtN3xIOIU8gg",
+          "handle": "@wbkids",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": null,
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "tom_and_jerry"
+          ],
+          "note": "@wbkids is broad, so admit only uploads whose titles explicitly identify Tom and Jerry.",
+          "dailyQuota": 6,
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "Mr. Bean (animated)",
+          "channelId": "UCkAGrHCLFmlK3H2kd6isipg",
+          "handle": "@mrbean",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": null,
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "mr_bean_animated"
+          ],
+          "note": "Use the official @MrBean uploads feed but admit only titles clearly marked as animated/cartoon content; exclude live-action clips.",
+          "dailyQuota": 4,
+          "verified_date": "2026-12-16"
+        }
+      ]
+    },
+    "tuesday": {
+      "theme": "numbers_stories_and_trucks",
+      "selection_strategy": "source_quotas_longest",
+      "channels": [
+        {
+          "name": "Numberblocks",
+          "channelId": "UCPlwvN0w4qFSP1FllALB92w",
+          "handle": null,
+          "verified": true,
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "dailyQuota": 7
+        },
+        {
+          "name": "StoryBots: Answer Time",
+          "channelId": "UCAJnyTWJPpKXuwgWQDdNWrQ",
+          "handle": null,
+          "verified": true,
+          "scope": "playlist",
+          "playlistId": "PLPphPHIzdSQO3yEw0ELkGGZlj8Vezawls",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-09-07",
+          "dailyQuota": 6,
+          "note": "Official Netflix Jr StoryBots: Answer Time playlist."
+        },
+        {
+          "name": "Trash Truck",
+          "channelId": "UCAJnyTWJPpKXuwgWQDdNWrQ",
+          "handle": null,
+          "verified": true,
+          "scope": "playlist",
+          "playlistId": "PLPphPHIzdSQP_c76dDSLIXS8T10PdBNqw",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-09-07",
+          "dailyQuota": 5,
+          "note": "Official Netflix Jr Trash Truck playlist."
+        }
+      ]
+    },
+    "wednesday": {
+      "theme": "space",
+      "channels": [
+        {
+          "name": "SciShow Kids - Space",
+          "channelId": "UCRFIPG2u1DxKLNuE3y2SjHA",
+          "handle": "@SciShowKids",
+          "verified": true,
+          "scope": "playlist",
+          "playlistId": "PLw2cuKNQvZ2c5UQcwMS4Fg05UdiT3-gs4",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "maxVideos": 6,
+          "note": "Space-only official playlist for early elementary children (6+). Keep 10–60 minute eligible videos."
+        },
+        {
+          "name": "Dr. Binocs - Solar System",
+          "channelId": "UCxlJ45KjG4XVcQ_hd8j227A",
+          "handle": "@peekaboo_kidz",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": "PLmJ33rwb1zZYPn7krqvm4BcwIz5nW7Pjm",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "space_6plus"
+          ],
+          "maxVideos": 8,
+          "note": "Official Solar System playlist only, with space-title filtering and exclusion of catastrophe/scare titles. No broad channel feed."
+        },
+        {
+          "name": "Free School",
+          "channelId": "UCebMFnw6WxozGmqGekJHOJg",
+          "handle": "@freeschool",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": null,
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-07-08",
+          "topic_allowlist": [
+            "space"
+          ],
+          "note": "Parent approved Free School only when limited to animals, space, and ancient Egypt videos. Wednesday uses space videos only.",
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "Space Racers",
+          "channelId": "UCslx8pCqamOt6uVuWXNSc_w",
+          "handle": "@spaceracers",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "maxVideos": 6,
+          "note": "Space Racers cartoon (space-science series for young children), episode uploads.",
+          "parent_approved": true,
+          "approval_date": "2026-12-16"
+        },
+        {
+          "name": "Homeschool Pop (space)",
+          "channelId": "UCfPyVJEBD7Di1YYjTdS2v8g",
+          "handle": "@homeschoolpop",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "space"
+          ],
+          "maxVideos": 6,
+          "parent_approved": true,
+          "approval_date": "2026-12-16"
+        },
+        {
+          "name": "NASA (official)",
+          "channelId": null,
+          "handle": "@NASA",
+          "verified": false,
+          "scope": "playlist",
+          "playlistId": null,
+          "disposition": "drop_recommended",
+          "enabled": false,
+          "note": "Main feed is adult-pitched (launches/briefings/ISS). Day is covered by the three kid sources above. Scope to a kids playlist only if you want it; otherwise leave dropped."
+        }
+      ],
+      "selection_strategy": "source_round_robin"
+    },
+    "thursday": {
+      "theme": "language_learning",
+      "selection_strategy": "source_quotas_longest",
+      "channels": [
+        {
+          "name": "Rock N Learn - Beginner German",
+          "channelId": "UCExx109KH5msQR0n52ZzyAw",
+          "handle": null,
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": "PLjHgrj6tC7AYARa0e-9TWMEsObbiLBf5_",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-09-07",
+          "topic_allowlist": [
+            "german_for_young_beginners"
+          ],
+          "dailyQuota": 4,
+          "note": "Official Languages for Kids playlist, restricted to Learn German for Kids titles suitable for a five-year-old total beginner."
+        },
+        {
+          "name": "Kalam Kids - Arabic Reading",
+          "channelId": "UCdr_45nR1o2P4ycckLh1xOQ",
+          "handle": null,
+          "verified": true,
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-09-07",
+          "topic_allowlist": [
+            "arabic_reading"
+          ],
+          "dailyQuota": 4
+        },
+        {
+          "name": "Kalam Kids - Islamic Learning",
+          "channelId": "UCdr_45nR1o2P4ycckLh1xOQ",
+          "handle": null,
+          "verified": true,
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-09-07",
+          "topic_allowlist": [
+            "islamic_for_kids"
+          ],
+          "dailyQuota": 3
+        }
+      ],
+      "note": "Thursday quotas total 11 (16/12/2026): 4 beginner German, 4 Arabic reading, 3 age-appropriate Islamic learning. Alphablocks removed; its places are not reassigned."
+    },
+    "friday": {
+      "theme": "animals",
+      "channels": [
+        {
+          "name": "Wild Kratts (official, full episodes)",
+          "channelId": "UCxEmDFo1yUbbxjEb9RjitVA",
+          "handle": "@wildkratts",
+          "verified": true,
+          "scope": "playlist",
+          "playlistId": "PLP4H73sp9PL-Do1rreTW9r8Zy_H12pRge",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "note": "Official Wild Kratts channel, Season 1 full-episodes playlist (40 episodes, about 22 minutes each). Replaced the PBS KIDS playlist on 16/12/2026: that playlist is mostly clips under 10 minutes. Fallback if it does not play in the app: Octonauts, channel UCXLLQkbYE-G9jYrra7R4Qsw.",
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "National Geographic Kids",
+          "channelId": "UCXVCgDuD_QCkI7gTKU7-tpg",
+          "handle": "@natgeokids",
+          "verified": true,
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "note": "Optionally scope to an animals playlist."
+        },
+        {
+          "name": "SciShow Kids",
+          "channelId": "UCRFIPG2u1DxKLNuE3y2SjHA",
+          "handle": "@scishowkids",
+          "verified": true,
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "Free School",
+          "channelId": "UCebMFnw6WxozGmqGekJHOJg",
+          "handle": "@freeschool",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": null,
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-07-08",
+          "topic_allowlist": [
+            "animals"
+          ],
+          "note": "Parent approved Free School only when limited to animals, space, and ancient Egypt videos. Friday uses animal videos only.",
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "Smithsonian Channel",
+          "channelId": null,
+          "handle": "@SmithsonianChannel",
+          "verified": false,
+          "scope": "channel",
+          "disposition": "drop_recommended",
+          "enabled": false,
+          "note": "Adult wildlife documentaries. Day is covered by Wild Kratts + Nat Geo Kids + SciShow Kids. Dropped pending override."
+        }
+      ]
+    },
+    "saturday": {
+      "theme": "ancient_history_and_pets",
+      "channels": [
+        {
+          "name": "Free School",
+          "channelId": "UCebMFnw6WxozGmqGekJHOJg",
+          "handle": "@freeschool",
+          "verified": true,
+          "scope": "topic_filter",
+          "playlistId": null,
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "parent_approved": true,
+          "approval_date": "2026-07-08",
+          "topic_allowlist": [
+            "ancient_world"
+          ],
+          "note": "Parent approved Free School only for animals, space and the ancient world (ancient Egypt on 08/07/2026; widened to the ancient world on 16/12/2026). Saturday uses ancient-world titles only.",
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "National Geographic (main channel)",
+          "channelId": null,
+          "handle": "@NatGeo",
+          "verified": false,
+          "scope": "channel",
+          "disposition": "drop_recommended",
+          "enabled": false,
+          "note": "Egypt content is the adult 'Lost Treasures of Egypt' documentary series (mummies/death framing) — too intense/dry for a 5-year-old. Saturday covered by Nat Geo Kids. Dropped pending override."
+        },
+        {
+          "name": "Bedtime History (ancient world)",
+          "channelId": "UCWc1b23P3lPQ6Qo-oeazWng",
+          "handle": "@bedtimehistory",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "ancient_world"
+          ],
+          "maxVideos": 4,
+          "note": "Kids' history channel, ancient-world titles only; battles, wars, monsters and similar titles are dropped.",
+          "parent_approved": true,
+          "approval_date": "2026-12-16"
+        },
+        {
+          "name": "Homeschool Pop (history)",
+          "channelId": "UCfPyVJEBD7Di1YYjTdS2v8g",
+          "handle": "@homeschoolpop",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "ancient_world"
+          ],
+          "maxVideos": 3,
+          "parent_approved": true,
+          "approval_date": "2026-12-16"
+        },
+        {
+          "name": "Daily Dose of Pets",
+          "channelId": "UCk6_V9EQQ7c8fuWzFKcCNzQ",
+          "handle": "@dailydoseofpetschannel",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "topic_filter",
+          "disposition": "scope_playlist",
+          "enabled": true,
+          "topic_allowlist": [
+            "pets_safe"
+          ],
+          "maxVideos": 6,
+          "parent_approved": true,
+          "approval_date": "2026-12-16",
+          "note": "Parent's pick (16/12/2026). General-audience pet compilations; never the Daily Dose Of Internet main channel. Safe-title filter. Capped at 6 to match the history half of the day."
+        }
+      ],
+      "selection_strategy": "source_round_robin",
+      "note": "16/12/2026: Saturday is an equal split between ancient-world history and Daily Dose of Pets."
+    },
+    "sunday": {
+      "theme": "movement_and_cartoons",
+      "channels": [
+        {
+          "name": "GoNoodle",
+          "channelId": "UC2YBT7HYqCbbvzu3kKZ3wnw",
+          "handle": "@gonoodle",
+          "verified": true,
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "maxVideos": 6,
+          "note": "Official GoNoodle channel; 6 long-form videos.",
+          "verified_date": "2026-12-16"
+        },
+        {
+          "name": "Bluey - Official Channel",
+          "channelId": "UCVzLLZkDuFGAE2BGdBuBNBg",
+          "handle": "@BlueyOfficialChannel",
+          "verified": true,
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "note": "Verified through YouTube Data API: Bluey - Official Channel, replacing Die Maus after content did not work for the child."
+        },
+        {
+          "name": "Pink Panther",
+          "channelId": "UCFeUyPY6W8qX8w2o6oSiRmw",
+          "handle": "@pinkpanther",
+          "verified": true,
+          "verified_date": "2026-12-16",
+          "scope": "channel",
+          "disposition": "enable_channel",
+          "enabled": true,
+          "maxVideos": 6,
+          "parent_approved": true,
+          "approval_date": "2026-12-15",
+          "note": "Official Pink Panther channel (MGM). Added 16/12/2026; 10-60 minute videos only."
+        }
+      ],
+      "note": "Sunday is a settled day of movement and cartoons (16/12/2026). The German-source plan is dropped."
+    }
+  }
+}
